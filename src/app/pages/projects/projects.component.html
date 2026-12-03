@@ -1,56 +1,80 @@
+<section class="projects-section" id="projects">
+  <div class="projects-container">
 
-<section class="projects-section py-5" id="projects">
-  <div class="container">
-    <div class="section-header text-center mb-5">
-      <h2 class="display-5 text-success fw-bold">
-        <i class="bi bi-journal-richtext me-3"></i>
-        <span class="section-title">Publications & Projets</span>
-      </h2>
-      <p>Mes réalisations académiques et professionnelles</p>
+    <div class="section-header" data-aos="fade-up">
+      <span class="section-label">Ce que j'ai construit</span>
+      <h2 class="section-title-main">Mes <span class="highlight">projets</span></h2>
+      <div class="divider-accent"></div>
+      <p class="section-desc">Applications web, mobile et recherche — du prototype au déploiement en production.</p>
     </div>
 
-    <div class="row g-4">
-      <div class="col-lg-6 col-md-12" *ngFor="let projet of projets; let i = index" data-aos="fade-up" [attr.data-aos-delay]="i*100">
-        <div class="project-card card h-100 border-0 shadow-sm overflow-hidden">
-          <div class="card-header bg-white text-success border-0">
-            <h4 class="card-title mb-0">
-              <i class="bi" [ngClass]="getProjectIcon(projet.type)"></i>
-              {{ projet.titre }}
-            </h4>
+    <!-- Filtres -->
+    <div class="filter-bar" data-aos="fade-up" data-aos-delay="50">
+      <button
+        class="filter-btn"
+        [class.active]="activeFilter === filter.value"
+        *ngFor="let filter of filters"
+        (click)="setFilter(filter.value)">
+        <i class="bi" [ngClass]="filter.icon"></i>
+        {{ filter.label }}
+      </button>
+    </div>
+
+    <!-- Grille projets -->
+    <div class="projects-grid">
+      <div
+        class="project-card glass-card"
+        *ngFor="let projet of filteredProjets; let i = index"
+        data-aos="fade-up"
+        [attr.data-aos-delay]="i * 60">
+
+        <!-- En-tête carte -->
+        <div class="card-top">
+          <div class="card-icon">
+            <i class="bi" [ngClass]="getProjectIcon(projet.type)"></i>
           </div>
-
-          <div class="card-body">
-            <div *ngIf="projet.auteurs" class="authors mb-3">
-              <span class="badge bg-light text-dark me-2" *ngFor="let auteur of getAuthorsArray(projet.auteurs)">
-                <i class="bi bi-person-fill text-primary"></i> {{ auteur }}
-              </span>
-            </div>
-
-            <p class="card-text">{{ projet.description }}</p>
-
-            <div *ngIf="projet.technologies" class="technologies mb-3">
-              <span class="badge tech-badge text-muted me-2 mb-2" *ngFor="let tech of projet.technologies">
-                <i class="bi bi-tag-fill"></i> {{ tech }}
-              </span>
-            </div>
-          </div>
-
-          <div class="card-footer bg-white border-0 d-flex justify-content-between align-items-center">
-            <div *ngIf="projet.date" class="text-muted small">
-              <i class="bi bi-calendar3 me-1"></i> {{ projet.date }}
-            </div>
-
-            <div class="project-actions">
-              <a *ngIf="projet.lien" [href]="projet.lien" class="btn btn-sm btn-success rounded-pill px-3" target="_blank">
-                <i class="bi bi-eye me-1"></i> Voir le projet
-              </a>
-              <a *ngIf="projet.github" [href]="projet.github" class="btn btn-sm btn-dark rounded-pill px-3 ms-2" target="_blank">
-                <i class="bi bi-github me-1"></i> Code source
-              </a>
-            </div>
+          <div class="card-badges">
+            <span class="type-badge" [ngClass]="'type-' + projet.type">{{ projet.type }}</span>
+            <span class="status-badge" [ngClass]="'status-' + projet.status">
+              <span class="status-dot"></span>
+              {{ projet.statut_label }}
+            </span>
           </div>
         </div>
+
+        <!-- Corps -->
+        <div class="card-body-content">
+          <h3 class="project-title">{{ projet.titre }}</h3>
+          <p class="project-desc">{{ projet.description }}</p>
+
+          <div class="project-tech">
+            <span class="tech-pill" *ngFor="let tech of projet.technologies">{{ tech }}</span>
+          </div>
+        </div>
+
+        <!-- Pied de carte -->
+        <div class="card-footer-content">
+          <span class="project-date">
+            <i class="bi bi-calendar3"></i>{{ projet.date }}
+          </span>
+          <div class="card-actions">
+            <a *ngIf="projet.lien" [href]="projet.lien" target="_blank" class="card-btn card-btn-primary" title="Voir le projet">
+              <i class="bi bi-eye"></i>Voir
+            </a>
+            <a *ngIf="projet.github" [href]="projet.github" target="_blank" class="card-btn card-btn-ghost" title="Code source">
+              <i class="bi bi-github"></i>Code
+            </a>
+          </div>
+        </div>
+
       </div>
     </div>
+
+    <!-- État vide -->
+    <div class="empty-state" *ngIf="filteredProjets.length === 0">
+      <i class="bi bi-search"></i>
+      <p>Aucun projet dans cette catégorie.</p>
+    </div>
+
   </div>
 </section>

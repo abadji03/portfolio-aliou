@@ -1,34 +1,100 @@
-<section class="hero-section d-flex align-items-center justify-content-center text-center" id="home">
-  <div class="hero-overlay"></div>
+<section class="hero" id="home">
 
-  <div class="container position-relative z-index-1">
-    <div class="hero-content" data-aos="zoom-in" data-aos-duration="800">
-      <h1 class="hero-title mb-3">
-        <span class="title-gradient">Aliou BADJI</span>
+  <!-- Fond animé -->
+  <div class="hero-bg">
+    <div class="hero-grid"></div>
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
+  <div class="hero-container">
+
+    <!-- Texte gauche -->
+    <div class="hero-content" data-aos="fade-right" data-aos-duration="800">
+
+      <div class="hero-badge">
+        <span class="badge-dot"></span>
+        <span>Disponible pour des opportunités</span>
+      </div>
+
+      <h1 class="hero-name">
+        Aliou<br>
+        <span class="name-accent">BADJI</span>
       </h1>
 
-      <h2 class="hero-subtitle mb-4">
-        <span class="typing-animation">Développeur fullstack</span>
-      </h2>
+      <div class="hero-role">
+        <span class="typing-text">Développeur Fullstack</span>
+      </div>
 
-      <p class="hero-text lead mb-4 mx-auto">
-        Spécialisé en développement web/mobile et applications de bureau
+      <p class="hero-desc">
+        Je conçois des applications web et mobile <strong>temps réel, responsives et scalables</strong>
+        — Java, Firebase, Angular, Node.js.
       </p>
 
-      <div class="hero-buttons" data-aos="fade-up" data-aos-delay="300">
-        <a href="assets/cv_aliou.pdf" class="btn btn-success btn-lg rounded-pill px-4 me-3 shadow" download>
-          <i class="bi bi-download me-2"></i>Télécharger CV
+      <div class="hero-stats">
+        <div class="stat">
+          <span class="stat-value">8+</span>
+          <span class="stat-label">ans d'expérience</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat">
+          <span class="stat-value">10+</span>
+          <span class="stat-label">projets réalisés</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat">
+          <span class="stat-value">3</span>
+          <span class="stat-label">publications</span>
+        </div>
+      </div>
+
+      <div class="hero-cta">
+        <a href="assets/cv_aliou.pdf" download class="btn-accent">
+          <i class="bi bi-download"></i>Télécharger CV
         </a>
-        <a routerLink="/contact" class="btn btn-outline-success btn-lg rounded-pill px-4 shadow">
-          <i class="bi bi-send me-2"></i>Contactez-moi
+        <a href="#projects" class="btn-outline-accent">
+          <i class="bi bi-grid-3x3-gap"></i>Voir mes projets
         </a>
+      </div>
+
+      <div class="hero-socials">
+        <a href="https://www.linkedin.com/in/aliou-badji-874533222/" target="_blank" title="LinkedIn">
+          <i class="bi bi-linkedin"></i>
+        </a>
+        <a href="https://github.com/abadji03" target="_blank" title="GitHub">
+          <i class="bi bi-github"></i>
+        </a>
+        <a href="mailto:abadji3992@gmail.com" title="Email">
+          <i class="bi bi-envelope-fill"></i>
+        </a>
+      </div>
+
+    </div>
+
+    <!-- Photo droite -->
+    <div class="hero-photo" data-aos="fade-left" data-aos-duration="800" data-aos-delay="200">
+      <div class="photo-wrapper">
+        <div class="photo-ring"></div>
+        <div class="photo-ring photo-ring-2"></div>
+        <img src="assets/aliou.jpg" alt="Aliou Badji" class="photo-img">
+        <div class="photo-badge photo-badge-1">
+          <i class="bi bi-code-slash"></i>
+          <span>Fullstack</span>
+        </div>
+        <div class="photo-badge photo-badge-2">
+          <i class="bi bi-mortarboard-fill"></i>
+          <span>Tuteur</span>
+        </div>
       </div>
     </div>
 
-    <div class="scroll-down" data-aos="fade-up" data-aos-delay="500">
-      <a href="#about" class="text-success">
-        <i class="bi bi-chevron-down fs-4"></i>
-      </a>
-    </div>
   </div>
+
+  <!-- Scroll indicator -->
+  <a href="#about" class="scroll-indicator">
+    <div class="scroll-wheel"></div>
+    <span>Défiler</span>
+  </a>
+
 </section>

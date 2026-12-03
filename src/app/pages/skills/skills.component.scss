@@ -1,83 +1,151 @@
-/* .skills {
-    h2 {
-      font-size: 2.2rem;
-      font-weight: bold;
-    }
-
-    h5 {
-      margin-top: 1rem;
-    }
-
-    li {
-      font-size: 1rem;
-      margin-bottom: 0.5rem;
-    }
-
-    .bi {
-      font-size: 1rem;
-    }
-  } */
-/* Styles spécifiques à la section skills */
-#skills {
+.skills-section {
+  padding: 6rem 0;
+  background: var(--bg-primary);
   position: relative;
-  overflow: hidden;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--border), transparent);
+  }
 }
 
-.section-title {
-  position: relative;
-  z-index: 1;
+.skills-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 2rem;
 }
 
-.section-title::after {
-  content: '';
-  position: absolute;
-  bottom: 8px;
-  left: 0;
-  width: 100%;
-  height: 8px;
-  background-color: rgba(58, 123, 213, 0.2);
-  z-index: -1;
-  transition: all 0.3s ease;
+.section-header {
+  text-align: center;
+  margin-bottom: 3.5rem;
 }
 
-.section-header:hover .section-title::after {
-  height: 12px;
-  background-color: rgba(58, 123, 213, 0.3);
+/* Grille de compétences */
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 1.25rem;
+  margin-bottom: 3rem;
 }
 
-.skill-card {
-  border-radius: 12px !important;
-  transition: all 0.3s ease;
-  border: 1px solid rgba(0, 0, 0, 0.05);
+.skill-group {
+  padding: 1.5rem;
+
+  .group-header {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .group-icon {
+    width: 42px;
+    height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--accent-dim);
+    border-radius: var(--radius-sm);
+    color: var(--accent);
+    font-size: 1.1rem;
+    flex-shrink: 0;
+  }
+
+  .group-title {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin: 0;
+  }
+
+  .group-items {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
 }
 
-.hover-effect:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1) !important;
+.skill-tag {
+  display: inline-block;
+  padding: 0.3rem 0.85rem;
+  font-size: 0.8rem;
+  font-weight: 500;
+  background: var(--bg-secondary);
+  color: var(--text-secondary);
+  border: 1px solid var(--border);
+  border-radius: 100px;
+  transition: var(--transition);
+  cursor: default;
+
+  &:hover {
+    background: var(--accent-dim);
+    color: var(--accent);
+    border-color: rgba(100, 255, 218, 0.3);
+    transform: translateY(-1px);
+  }
 }
 
-.card-header {
-  border-radius: 12px 12px 0 0 !important;
+/* Soft skills */
+.soft-skills {
+  padding: 2rem;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
 }
 
-.skill-item {
-  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
-  transition: all 0.2s ease;
+.soft-title {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 1.5rem;
+  text-align: center;
 }
 
-.skill-item:last-child {
-  border-bottom: none;
+.soft-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 0.75rem;
 }
 
-.skill-item:hover {
-  background-color: rgba(58, 123, 213, 0.05);
-  padding-left: 5px;
+.soft-item {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.65rem 1rem;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+  transition: var(--transition);
+
+  i {
+    color: var(--purple);
+    font-size: 0.95rem;
+  }
+
+  &:hover {
+    border-color: rgba(124, 58, 237, 0.3);
+    background: var(--purple-dim);
+    color: #a78bfa;
+    i { color: #a78bfa; }
+    transform: translateX(4px);
+  }
 }
 
-.skill-item i {
-  transition: transform 0.3s ease;
-}
+@media (max-width: 768px) {
+  .skills-grid {
+    grid-template-columns: 1fr;
+  }
 
-.skill-item:hover i {
-  transform: scale(1.2);
+  .soft-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
 }

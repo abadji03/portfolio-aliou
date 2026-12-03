@@ -1,23 +1,364 @@
 /* You can add global styles to this file, and also import other style files */
-
-/* Importing Bootstrap SCSS file. */
 @import 'bootstrap/scss/bootstrap';
+
+/* Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700;800&display=swap');
+
+/* =============================================
+   VARIABLES GLOBALES
+   ============================================= */
 :root {
-    --bg: #ffffff;
-    --text: #212529;
-    --primary: #007bff;
-    --card: #f8f9fa;
+  /* Couleurs principales – thème sombre */
+  --bg-primary:    #0a0f1e;
+  --bg-secondary:  #111827;
+  --bg-card:       #1a2235;
+  --bg-card-hover: #1e2a40;
+
+  /* Accents */
+  --accent:        #64ffda;
+  --accent-dim:    rgba(100, 255, 218, 0.12);
+  --accent-glow:   rgba(100, 255, 218, 0.25);
+  --purple:        #7c3aed;
+  --purple-dim:    rgba(124, 58, 237, 0.15);
+  --amber:         #f59e0b;
+  --danger:        #ef4444;
+
+  /* Textes */
+  --text-primary:   #e2e8f0;
+  --text-secondary: #94a3b8;
+  --text-muted:     #64748b;
+
+  /* Bordures */
+  --border:        rgba(255, 255, 255, 0.07);
+  --border-hover:  rgba(100, 255, 218, 0.3);
+
+  /* Gradients */
+  --grad-hero:     linear-gradient(135deg, #0a0f1e 0%, #0d1f3c 100%);
+  --grad-accent:   linear-gradient(135deg, #64ffda, #7c3aed);
+  --grad-card:     linear-gradient(135deg, #1a2235, #1e2a40);
+
+  /* Shadows */
+  --shadow-sm:     0 2px 10px rgba(0, 0, 0, 0.3);
+  --shadow-md:     0 8px 30px rgba(0, 0, 0, 0.4);
+  --shadow-lg:     0 20px 60px rgba(0, 0, 0, 0.5);
+  --shadow-accent: 0 0 30px rgba(100, 255, 218, 0.15);
+
+  /* Typography */
+  --font-body:     'Inter', system-ui, sans-serif;
+  --font-heading:  'Space Grotesk', system-ui, sans-serif;
+
+  /* Radius */
+  --radius-sm:     8px;
+  --radius-md:     12px;
+  --radius-lg:     20px;
+  --radius-xl:     32px;
+
+  /* Transitions */
+  --transition:    all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Thème clair */
+.light-theme {
+  --bg-primary:    #f8fafc;
+  --bg-secondary:  #f1f5f9;
+  --bg-card:       #ffffff;
+  --bg-card-hover: #f8fafc;
+  --accent:        #0891b2;
+  --accent-dim:    rgba(8, 145, 178, 0.1);
+  --accent-glow:   rgba(8, 145, 178, 0.2);
+  --purple:        #7c3aed;
+  --purple-dim:    rgba(124, 58, 237, 0.1);
+  --text-primary:  #1e293b;
+  --text-secondary:#475569;
+  --text-muted:    #94a3b8;
+  --border:        rgba(0, 0, 0, 0.08);
+  --border-hover:  rgba(8, 145, 178, 0.4);
+  --grad-hero:     linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+  --shadow-sm:     0 2px 10px rgba(0, 0, 0, 0.08);
+  --shadow-md:     0 8px 30px rgba(0, 0, 0, 0.12);
+  --shadow-lg:     0 20px 60px rgba(0, 0, 0, 0.15);
+  --shadow-accent: 0 0 30px rgba(8, 145, 178, 0.1);
+}
+
+/* =============================================
+   RESET & BASE
+   ============================================= */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 80px;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  transition: background-color 0.3s ease, color 0.3s ease;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+  color: var(--text-primary);
+  line-height: 1.3;
+}
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+  transition: var(--transition);
+}
+
+a:hover {
+  color: var(--accent);
+  opacity: 0.85;
+}
+
+/* =============================================
+   COMPOSANTS GLOBAUX RÉUTILISABLES
+   ============================================= */
+
+/* Section header */
+.section-header {
+  text-align: center;
+  margin-bottom: 4rem;
+}
+
+.section-label {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 1rem;
+  position: relative;
+  padding: 0 1.5rem;
+
+  &::before,
+  &::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    width: 40px;
+    height: 1px;
+    background: var(--accent);
+    opacity: 0.5;
   }
 
-  .dark-theme {
-    --bg: #121212;
-    --text: #f1f1f1;
-    --primary: #0d6efd;
-    --card: #1e1e1e;
+  &::before { right: 100%; }
+  &::after  { left:  100%; }
+}
+
+.section-title-main {
+  font-size: clamp(2rem, 4vw, 2.8rem);
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 1rem;
+
+  .highlight {
+    color: var(--accent);
+  }
+}
+
+.section-desc {
+  color: var(--text-secondary);
+  font-size: 1.05rem;
+  max-width: 540px;
+  margin: 0 auto;
+  line-height: 1.8;
+}
+
+/* Boutons */
+.btn-accent {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.75rem;
+  background: var(--accent);
+  color: var(--bg-primary);
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: 0.95rem;
+  border: none;
+  border-radius: var(--radius-xl);
+  cursor: pointer;
+  transition: var(--transition);
+  text-decoration: none;
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px var(--accent-glow);
+    color: var(--bg-primary);
+  }
+}
+
+.btn-outline-accent {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.75rem;
+  background: transparent;
+  color: var(--accent);
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: 0.95rem;
+  border: 1px solid var(--accent);
+  border-radius: var(--radius-xl);
+  cursor: pointer;
+  transition: var(--transition);
+  text-decoration: none;
+
+  &:hover {
+    background: var(--accent-dim);
+    transform: translateY(-2px);
+    color: var(--accent);
+    box-shadow: 0 8px 25px var(--accent-glow);
+  }
+}
+
+/* Badge tech */
+.tech-pill {
+  display: inline-block;
+  padding: 0.3rem 0.8rem;
+  font-size: 0.75rem;
+  font-weight: 500;
+  background: var(--accent-dim);
+  color: var(--accent);
+  border: 1px solid rgba(100, 255, 218, 0.2);
+  border-radius: 100px;
+  transition: var(--transition);
+
+  &:hover {
+    background: var(--accent);
+    color: var(--bg-primary);
+  }
+}
+
+.tech-pill-purple {
+  background: var(--purple-dim);
+  color: #a78bfa;
+  border-color: rgba(124, 58, 237, 0.2);
+
+  &:hover {
+    background: var(--purple);
+    color: white;
+  }
+}
+
+/* Carte de base */
+.glass-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  transition: var(--transition);
+
+  &:hover {
+    border-color: var(--border-hover);
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-md), var(--shadow-accent);
+  }
+}
+
+/* Séparateur décoratif */
+.divider-accent {
+  width: 60px;
+  height: 3px;
+  background: var(--grad-accent);
+  border-radius: 2px;
+  margin: 1rem auto 0;
+}
+
+/* Scrollbar custom */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-primary);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--accent);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #4de8c0;
+}
+
+/* =============================================
+   BACK TO TOP BUTTON
+   ============================================= */
+.back-to-top {
+  position: fixed;
+  bottom: 2rem;
+  right: 2rem;
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--accent);
+  color: var(--bg-primary);
+  border: none;
+  border-radius: 50%;
+  font-size: 1.1rem;
+  cursor: pointer;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(10px);
+  transition: var(--transition);
+  z-index: 999;
+  box-shadow: var(--shadow-md);
+
+  &.show {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(0);
   }
 
-  body {
-    background-color: var(--bg);
-    color: var(--text);
-    transition: background-color 0.3s, color 0.3s;
+  &:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px var(--accent-glow);
+    background: var(--accent);
+    color: var(--bg-primary);
   }
+}
+
+/* =============================================
+   ANIMATIONS GLOBALES
+   ============================================= */
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50%       { transform: translateY(-15px); }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 20px var(--accent-glow); }
+  50%       { box-shadow: 0 0 40px var(--accent-glow), 0 0 80px var(--accent-glow); }
+}
+
+@keyframes gradient-shift {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+@keyframes typing {
+  from { width: 0 }
+  to   { width: 100% }
+}
+
+@keyframes blink-caret {
+  from, to { border-color: transparent }
+  50%      { border-color: var(--accent) }
+}

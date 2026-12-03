@@ -1,47 +1,61 @@
-<section class="education-section py-5" id="education">
-  <div class="container">
-    <div class="section-header text-center mb-5">
-      <h2 class="display-5 text-success fw-bold position-relative d-inline-block">
-        <i class="bi bi-mortarboard me-3 text-gradient"></i>
-        <span class="section-title">Formations</span>
-      </h2>
-      <p class="mt-2">Mes diplômes et certifications</p>
+<section class="edu-section" id="education">
+  <div class="edu-container">
+
+    <div class="section-header" data-aos="fade-up">
+      <span class="section-label">Mon parcours académique</span>
+      <h2 class="section-title-main">Formations &amp; <span class="highlight">diplômes</span></h2>
+      <div class="divider-accent"></div>
     </div>
 
-    <div class="education-timeline">
-      <div class="timeline-path"></div>
+    <div class="edu-grid">
 
-      <div class="education-item" *ngFor="let formation of formations; let i = index" data-aos="fade-up" [attr.data-aos-delay]="i*100">
-        <div class="education-icon">
+      <div class="edu-card glass-card"
+           *ngFor="let formation of formations; let i = index"
+           data-aos="fade-up"
+           [attr.data-aos-delay]="i * 100">
+
+        <div class="edu-icon">
           <i class="bi" [ngClass]="getEducationIcon(formation.diplome)"></i>
         </div>
 
-        <div class="education-card card border-0 shadow-sm">
-          <div class="card-body">
-            <div class="d-flex justify-content-between align-items-start">
-              <div>
-                <h4 class="card-title text-success mb-1">{{ formation.diplome }}</h4>
-                <h6 class="card-subtitle text-secondary">
-                  <i class="bi bi-building me-2"></i>{{ formation.etablissement }}
-                </h6>
-              </div>
-              <span class="badge bg-success rounded-pill">{{ formation.periode }}</span>
-            </div>
-
-            <div class="education-details mt-3">
-              <div *ngIf="formation.details" class="mb-3">
-                <i class="bi bi-journal-text me-2 text-muted"></i>
-                <span>{{ formation.details }}</span>
-              </div>
-
-              <div *ngIf="formation.mention" class="achievement-badge">
-                <i class="bi bi-award me-2"></i>
-                Mention : {{ formation.mention }}
-              </div>
-            </div>
+        <div class="edu-body">
+          <div class="edu-header">
+            <h3 class="edu-degree">{{ formation.diplome }}</h3>
+            <span class="edu-period">{{ formation.periode }}</span>
+          </div>
+          <div class="edu-school">
+            <i class="bi bi-building"></i>
+            <span>{{ formation.etablissement }}</span>
+          </div>
+          <p class="edu-details" *ngIf="formation.details">{{ formation.details }}</p>
+          <div class="edu-mention" *ngIf="formation.mention">
+            <i class="bi bi-award-fill"></i>
+            <span>{{ formation.mention }}</span>
           </div>
         </div>
+
+      </div>
+
+    </div>
+
+    <!-- Publications scientifiques -->
+    <div class="publications" data-aos="fade-up" data-aos-delay="200">
+      <h3 class="pub-title">
+        <i class="bi bi-journal-richtext"></i>
+        Publications scientifiques
+      </h3>
+      <div class="pub-list">
+        <a *ngFor="let pub of publications" [href]="pub.doi" target="_blank" class="pub-card glass-card">
+          <div class="pub-icon"><i class="bi bi-file-earmark-text-fill"></i></div>
+          <div class="pub-content">
+            <span class="pub-year">{{ pub.year }}</span>
+            <p class="pub-name">{{ pub.title }}</p>
+            <span class="pub-venue">{{ pub.venue }}</span>
+          </div>
+          <i class="bi bi-arrow-up-right pub-arrow"></i>
+        </a>
       </div>
     </div>
+
   </div>
 </section>

@@ -11,29 +11,36 @@ import { projets } from '../../donnees.model';
 })
 export class ProjectsComponent implements OnInit {
 
-  projets:any;
+  allProjets: any[] = [];
+  filteredProjets: any[] = [];
+  activeFilter = 'all';
+
+  filters = [
+    { value: 'all',      label: 'Tous',       icon: 'bi-grid-3x3-gap' },
+    { value: 'web',      label: 'Web',         icon: 'bi-globe'        },
+    { value: 'mobile',   label: 'Mobile',      icon: 'bi-phone'        },
+    { value: 'research', label: 'Recherche',   icon: 'bi-journal-text' },
+  ];
 
   ngOnInit(): void {
+    this.allProjets = projets;
+    this.filteredProjets = projets;
+  }
 
-    this.projets = projets
+  setFilter(filter: string) {
+    this.activeFilter = filter;
+    this.filteredProjets = filter === 'all'
+      ? this.allProjets
+      : this.allProjets.filter(p => p.type === filter);
   }
 
   getProjectIcon(type: string): string {
-    const iconMap: {[key: string]: string} = {
-      'publication': 'bi-journal-text',
-      'research': 'bi-file-earmark-medical',
-      'web': 'bi-globe',
-      'mobile': 'bi-phone',
-      'desktop': 'bi-pc',
-      'academic': 'bi-mortarboard',
-      'professional': 'bi-briefcase',
-      'open-source': 'bi-github'
+    const map: Record<string, string> = {
+      web:      'bi-globe2',
+      mobile:   'bi-phone-fill',
+      research: 'bi-journal-richtext',
+      desktop:  'bi-pc-display',
     };
-
-    return iconMap[type?.toLowerCase()] || 'bi-journal-code';
-  }
-
-  getAuthorsArray(authorsString: string): string[] {
-    return authorsString.split(',').map(a => a.trim());
+    return map[type] ?? 'bi-code-square';
   }
 }

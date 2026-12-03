@@ -1,101 +1,121 @@
-<section class="about-section py-5" id="about">
-  <div class="container">
-    <div class="row align-items-center g-5">
-      <!-- Photo de profil avec effets visuels -->
-      <div class="col-lg-5 col-md-6">
-        <div class="profile-container text-center" data-aos="zoom-in" data-aos-duration="800">
-          <div class="profile-img-wrapper">
-            <img src="assets/aliou.jpg" class="profile-img img-fluid rounded-circle shadow-lg"
-                 alt="Aliou Badji" width="300">
-            <div class="circle-decoration-1"></div>
-            <div class="circle-decoration-2"></div>
+<section class="about-section" id="about">
+  <div class="about-container">
+
+    <!-- Header -->
+    <div class="section-header" data-aos="fade-up">
+      <span class="section-label">Qui suis-je ?</span>
+      <h2 class="section-title-main">À <span class="highlight">propos</span> de moi</h2>
+      <div class="divider-accent"></div>
+    </div>
+
+    <div class="about-grid">
+
+      <!-- Colonne gauche – identité -->
+      <div class="about-left" data-aos="fade-right" data-aos-duration="800">
+
+        <div class="identity-card glass-card">
+          <div class="identity-header">
+            <div class="avatar-wrapper">
+              <img src="assets/aliou.jpg" alt="Aliou Badji" class="avatar">
+              <span class="avatar-status" title="Disponible"></span>
+            </div>
+            <div class="identity-info">
+              <h3>Aliou BADJI</h3>
+              <p class="identity-title">Développeur Fullstack</p>
+              <div class="identity-tags">
+                <span class="tech-pill">Web</span>
+                <span class="tech-pill">Mobile</span>
+                <span class="tech-pill tech-pill-purple">Recherche</span>
+              </div>
+            </div>
           </div>
 
-          <!-- Badges de compétences -->
-          <div class="skills-badges mt-4">
-            <span class="badge bg-primary mb-2">Développement Web</span>
-            <span class="badge bg-success mb-2">Applications Mobile</span>
-            <span class="badge bg-info mb-2">Recherche Technologique</span>
-            <!-- <span class="badge bg-warning mb-2">Accessibilité Numérique</span> -->
+          <div class="identity-meta">
+            <div class="meta-row">
+              <i class="bi bi-geo-alt-fill"></i>
+              <span>Ziguinchor &amp; Pikine, Sénégal</span>
+            </div>
+            <div class="meta-row">
+              <i class="bi bi-envelope-fill"></i>
+              <a href="mailto:abadji3992@gmail.com">abadji3992&#64;gmail.com</a>
+            </div>
+            <div class="meta-row">
+              <i class="bi bi-whatsapp"></i>
+              <a href="tel:+221779852975">+221 77 985 29 75</a>
+            </div>
+            <div class="meta-row">
+              <i class="bi bi-linkedin"></i>
+              <a href="https://www.linkedin.com/in/aliou-badji-874533222/" target="_blank">Profil LinkedIn</a>
+            </div>
+          </div>
+
+          <a href="assets/cv_aliou.pdf" download class="btn-accent" style="width:100%; justify-content:center;">
+            <i class="bi bi-download"></i>Télécharger mon CV
+          </a>
+        </div>
+
+        <!-- Note sourd -->
+        <div class="note-card" data-aos="fade-up" data-aos-delay="100">
+          <div class="note-icon">
+            <i class="bi bi-ear-fill"></i>
+          </div>
+          <div>
+            <p class="note-text">
+              Je suis sourd mais pas muet. Je communique parfaitement à l'oral comme à l'écrit,
+              via messagerie instantanée et par lecture labiale.
+            </p>
           </div>
         </div>
+
       </div>
 
-      <!-- Contenu texte -->
-      <div class="col-lg-7 col-md-6" data-aos="fade-left" data-aos-duration="800">
-        <div class="about-content">
-          <h2 class="section-title mb-4 text-success display-5 fw-bold">
-            <i class="bi bi-person-fill text-gradient me-3"></i>
-            <span class="title-highlight">À propos</span> de moi
-          </h2>
+      <!-- Colonne droite – présentation -->
+      <div class="about-right" data-aos="fade-left" data-aos-duration="800" data-aos-delay="100">
 
-          <div class="about-text">
-            <p class="lead-text mb-4">
-              Je m'appelle <span class="highlight-name">Aliou BADJI</span>, <span class="highlight-age">31 ans</span>,
-              <span class="highlight-role"> passionné du développement d'applications, de la recherce et de l'IA </span>.
-            </p>
+        <div class="about-text">
+          <p class="about-intro">
+            Passionné par le développement d'applications, la recherche et l'IA, je construis des
+            solutions numériques robustes et pensées pour l'utilisateur final.
+          </p>
+          <p>
+            Titulaire d'un <strong>Master en Génie Logiciel</strong> (Université Assane SECK de Ziguinchor)
+            et certifié en développement Frontend (FORCE-N / UN-CHK), j'ai acquis une
+            solide expérience full-stack à travers des projets concrets en entreprise, en startup et
+            en contexte de recherche académique.
+          </p>
+          <p>
+            Actuellement <strong>Développeur web chez IZICASA Sénégal</strong> et
+            <strong>Tuteur synchrone/asynchrone à l'UNCHK</strong>, je combine développement
+            de produits et transmission du savoir.
+          </p>
+        </div>
 
-            <div class="special-note mb-4 p-3">
-              <div class="d-flex align-items-center">
-                <i class="bi bi-ear-fill me-3 fs-4 text-warning"></i>
-                <div>
-                  <em>Je suis un sourd mais pas muet</em>. Je communique parfaitement à l'oral comme à l'écrit,
-                  et j'utilise les technologies de messagerie instantanée. Je peux comprendre également à travers la lecture labiale.
-                </div>
-              </div>
-            </div>
-
-            <div class="education-card mb-4 p-3">
-              <div class="d-flex align-items-center">
-                <i class="bi bi-award-fill me-3 fs-4 text-primary"></i>
-                <div>
-                  Titulaire d'un <strong>Master en Génie Logiciel</strong>, j'ai eu à travaillé sur plusieurs projets de recherche
-                  et de développement en Informatique.
-                </div>
-              </div>
-            </div>
-
-            <div class="info-card p-4">
-              <h5 class="info-title mb-3">
-                <i class="bi bi-info-circle-fill me-2"></i>Informations personnelles
-              </h5>
-              <ul class="info-list list-unstyled">
-                <li class="info-item py-2">
-                  <i class="bi bi-geo-alt-fill me-2 text-danger"></i>
-                  <strong>Adresse actuelle :</strong> Diabir, Ziguinchor - Sénégal
-                </li>
-                <li class="info-item py-2">
-                  <i class="bi bi-geo-alt-fill me-2 text-danger"></i>
-                  <strong>Autre adresse :</strong> Thiaroye/Mer, Pikine - Sénégal
-                </li>
-                <li class="info-item py-2">
-                  <i class="bi bi-envelope-fill me-2 text-success"></i>
-                  <strong>Email personnel : </strong>
-                  <a href="mailto:abadji3992@gmail.com" class="email-link"> abadji3992&#64;gmail.com</a>
-                </li>
-                <li class="info-item py-2">
-                  <i class="bi bi-whatsapp me-2 text-success"></i>
-                  <strong>Téléphone/WhatsApp :</strong> +221 77 985 29 75
-                </li>
-                <li class="info-item py-2">
-                  <i class="bi bi-linkedin me-2 text-primary"></i>
-                  <strong>LinkedIn : </strong>
-                  <a href="https://www.linkedin.com/in/aliou-badji-874533222/" class="text-decoration-none"> Accéder à mon profil Linkedin</a>
-                </li>
-              </ul>
-
-              <!-- <div class="mt-3">
-                <a href="#contact" class="btn btn-success me-2">
-                  <i class="bi bi-send-fill me-1"></i> Me contacter
-                </a>
-                <a href="#" class="btn btn-outline-warning">
-
-                  <i class="bi bi-download me-1"></i> Télécharger CV
-                </a>
-              </div> -->
+        <!-- Traits de personnalité -->
+        <div class="personality-block">
+          <h4 class="block-title">Personnalité MBTI</h4>
+          <div class="mbti-badge">
+            <span class="mbti-code">INTJ-T</span>
+            <span class="mbti-name">Architecte Turbulent</span>
+          </div>
+          <div class="traits">
+            <div class="trait" *ngFor="let trait of traits">
+              <div class="trait-icon"><i class="bi" [ngClass]="trait.icon"></i></div>
+              <span>{{ trait.label }}</span>
             </div>
           </div>
         </div>
+
+        <!-- Centres d'intérêt -->
+        <div class="interests-block">
+          <h4 class="block-title">Centres d'intérêt</h4>
+          <div class="interests">
+            <div class="interest-item" *ngFor="let interest of interests">
+              <i class="bi" [ngClass]="interest.icon"></i>
+              <span>{{ interest.label }}</span>
+            </div>
+          </div>
+        </div>
+
       </div>
     </div>
   </div>

@@ -29,7 +29,9 @@ export class AppComponent implements AfterViewInit{
   }
 
   scrollToTop() {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    if (typeof window !== 'undefined') {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
   }
   async ngAfterViewInit() {
     if (typeof window !== 'undefined') {
