@@ -103,7 +103,7 @@ export const projets = [
     technologies: ['Next.js', 'Strapi', 'TailwindCSS'],
     date: '2026',
     lien: 'https://izicasa.sn',
-    github: 'https://github.com/Izicasa-sn/izicasa-agency',
+    github: null,
     status: 'deployed',
     statut_label: 'En ligne'
   },
@@ -125,7 +125,7 @@ export const projets = [
     technologies: ['Angular', 'Node.js', 'Bootstrap'],
     date: '2024',
     lien: 'https://ard-ziguinchor.vercel.app',
-    github: 'https://github.com/abadji03/ard-ziguinchor',
+    github: null,
     status: 'demo',
     statut_label: 'Démo'
   },
@@ -136,7 +136,7 @@ export const projets = [
     technologies: ['Angular', 'Node.js', 'MySQL'],
     date: '2024',
     lien: 'https://sama-bor.vercel.app',
-    github: 'https://github.com/abadji03/samaBor',
+    github: null,
     status: 'demo',
     statut_label: 'Démo'
   },
@@ -147,7 +147,7 @@ export const projets = [
     technologies: ['Angular', 'Firebase', 'Bootstrap'],
     date: '2024',
     lien: 'https://sama-cantine.vercel.app',
-    github: 'https://github.com/abadji03/SamaCantine',
+    github: null,
     status: 'demo',
     statut_label: 'Démo'
   },
@@ -158,7 +158,7 @@ export const projets = [
     technologies: ['Angular', 'Node.js', 'MySQL', 'Bootstrap'],
     date: '2024',
     lien: 'https://caisse-bi.vercel.app',
-    github: 'https://github.com/abadji03/caisseBi',
+    github: null,
     status: 'in-dev',
     statut_label: 'En développement'
   },
